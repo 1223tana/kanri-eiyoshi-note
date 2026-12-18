@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f3ed">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="管理栄養士ノート">
+<link rel="manifest" href="./manifest.json">
+<title>管理栄養士ノート</title>
+<style>
+:root{color-scheme:light;--bg:#f6f3ed;--paper:#fffdfa;--ink:#302e29;--muted:#706d64;--line:#e0dcd3;--green:#345b4b;--pale:#e5eee7;--red:#9b4943;--rose:#f6e6e1}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;line-height:1.65}button,input,select,textarea{font:inherit}button{cursor:pointer;min-height:44px}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #9cae98;outline-offset:2px}button:disabled{opacity:.5;cursor:default}header{max-width:720px;margin:auto;padding:calc(23px + env(safe-area-inset-top)) 20px 12px;display:flex;align-items:center;gap:12px} .mark{display:grid;place-items:center;background:var(--green);color:#fff;border-radius:16px;width:48px;height:48px;font-size:23px;font-weight:700;flex:none}h1{font-size:21px;margin:0;letter-spacing:.01em}h2{font-size:18px;margin:0 0 14px}h3{font-size:15px;margin:0 0 6px}p{margin:0 0 10px}.muted,small{color:var(--muted);font-size:13px}main{max-width:720px;margin:auto;padding:8px 16px calc(100px + env(safe-area-inset-bottom))}.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px;margin:0 0 14px;box-shadow:0 2px 7px #302e2906}.hero{background:var(--green);color:white;border:0}.hero .muted{color:#d5e5dc}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px; margin-top:20px}.stat{border-radius:12px;background:#ffffff16;padding:10px 5px;text-align:center}.stat b{display:block;font-size:24px;line-height:1.3;letter-spacing:-.04em}.stat span{font-size:11px;color:#e0e9e3}.btn{display:block;width:100%;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font-weight:650;padding:11px 14px}.primary{background:var(--green);border-color:var(--green);color:white}.danger{color:var(--red)}.stack{display:grid;gap:9px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tag{display:inline-block;border-radius:6px;background:var(--pale);color:var(--green);padding:3px 8px;font-size:12px;overflow-wrap:anywhere}label{display:block;font-weight:650;font-size:14px;margin-top:10px}input,select,textarea{width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:16px;padding:11px;margin:5px 0 12px}textarea{min-height:170px;resize:vertical}nav{position:fixed;bottom:0;left:0;right:0;border-top:1px solid var(--line);background:var(--paper);padding:5px 8px calc(5px + env(safe-area-inset-bottom));z-index:5;display:flex;justify-content:center}nav button{flex:1;max-width:180px;border:0;background:transparent;color:var(--muted);font-size:11px;display:grid;place-items:center;gap:0;padding:5px 2px}nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8}nav button[aria-current=page]{color:var(--green);font-weight:700;background:var(--pale);border-radius:12px} [hidden]{display:none!important}.progress{height:7px;border-radius:10px;background:var(--line);overflow:hidden;margin:13px 0 18px}.progress span{display:block;height:100%;background:#719681;border-radius:10px}.q{font-size:23px;font-weight:700;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;margin:18px 0 24px}.answer{padding:16px;background:var(--pale);border-radius:13px;margin-bottom:15px;white-space:pre-wrap;overflow-wrap:anywhere}.answer strong{color:var(--green);font-size:12px;display:block}.answerText{font-size:19px;font-weight:650}.grade button{font-size:18px;min-height:62px}.yes{background:var(--pale);color:var(--green);border:1px solid #bcd1c0}.no{background:var(--rose);color:var(--red);border:1px solid #e8c6bd}.subject{padding:11px 0;border-bottom:1px solid var(--line)}.subject:last-child{border:0}.between{display:flex;align-items:center;justify-content:space-between;gap:10px}.subject .name{font-size:14px;font-weight:650;min-width:0;overflow-wrap:anywhere}.subject .num{white-space:nowrap}.item{border-top:1px solid var(--line);padding:14px 0;overflow-wrap:anywhere}.item p{white-space:pre-wrap;margin:6px 0}.mini{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:5px 12px;font-size:13px}.notice{font-size:13px;padding:12px;background:#f0ede5;border-radius:10px;white-space:pre-wrap}.notice.error{background:var(--rose);color:var(--red)}details summary{cursor:pointer;font-weight:650}pre{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;background:#f0ede5;padding:10px;border-radius:8px}#storageError{margin:0 0 10px}.sectionHead{margin-bottom:12px}.sectionHead h2{margin-bottom:3px} .chartbar{height:4px;background:#eee9e0;border-radius:4px;margin:6px 0}.chartbar i{display:block;height:4px;background:#759883;border-radius:4px}
+</style>
+</head>
+<body>
+<header><div class="mark" aria-hidden="true">栄</div><div><h1>管理栄養士ノート</h1><div class="muted">国家試験 一問一答</div></div></header>
+<main>
+<div id="storageError" class="notice error" role="alert" hidden></div>
+<section id="home">
+<div class="panel hero"><h2>学習記録</h2><p class="muted">今日の回答 <b id="today">0</b> 回</p><div class="stats"><div class="stat"><b id="total">0</b><span>登録問題</span></div><div class="stat"><b id="learned">0</b><span>学習済み問題</span></div><div class="stat"><b id="accuracy">—</b><span>累計正答率</span></div></div></div>
+<div class="panel"><h2>学習を始める</h2><label for="subjectChoice">科目</label><select id="subjectChoice"></select><label for="topicChoice">分野</label><select id="topicChoice"></select><label for="mode">出題範囲</label><select id="mode"><option value="all">すべて</option><option value="wrong">苦手（最後の回答が×）</option><option value="new">未学習</option></select><label for="order">出題順</label><select id="order"><option value="ordered">登録順</option><option value="random">ランダム</option></select><p id="available" class="muted"></p><button id="start" class="btn primary">学習スタート</button></div>
+<div class="panel"><h2>科目別の正答率</h2><div id="subjectStats"></div></div>
+<div class="panel"><h2>最近7日間の学習</h2><div id="dailyStats"></div></div>
+</section>
+<section id="quiz" hidden>
+<div class="panel" id="quizCard"><div class="between"><span id="qSubject" class="tag"></span><small id="qCount"></small></div><div class="progress"><span id="progress"></span></div><small id="qTopic"></small><div class="q" id="question"></div><button class="btn primary" id="reveal">答えを見る</button><div id="answerArea" hidden><div class="answer"><strong>答え</strong><div class="answerText" id="answerText"></div><div id="explanation"></div></div><div class="pair grade"><button class="btn no" id="bad">× わからない</button><button class="btn yes" id="good">○ わかった</button></div></div><button class="btn" id="quit" style="margin-top:14px">学習を終了する</button></div>
+<div class="panel" id="quizSummary" hidden><h2>学習結果</h2><p id="result"></p><div class="stack"><button class="btn primary" id="retry">今回の×を復習</button><button class="btn" data-page="home">ホームへ戻る</button></div></div>
+</section>
+<section id="import" hidden>
+<div class="panel"><h2>問題を一括登録</h2><label for="importSubject">科目（データに科目がない場合）</label><select id="importSubject"></select><label for="importTopic">分野（任意）</label><input id="importTopic" placeholder="例：糖質の代謝"><label for="importText">ChatGPTで作った問題を貼り付け</label><textarea id="importText" placeholder="Q: 解糖系が行われる場所は？&#10;A: 細胞質&#10;解説: 酸素を直接必要としない。"></textarea><div class="stack"><button class="btn primary" id="importBtn">問題を登録</button><button class="btn" id="pickImport">JSON・テキストファイルから読み込む</button><input type="file" id="importFile" accept=".json,.txt,application/json,text/plain" hidden></div><p class="notice" id="importMessage" role="status" hidden></p><details style="margin-top:16px"><summary>ChatGPTへの依頼文</summary><pre id="promptText">管理栄養士国家試験対策の一問一答を、question（問題）、answer（答え）、explanation（解説）、topic（分野）を持つJSON配列で作成して。JSON以外の文章は不要。1問につき1つの知識を確認できるようにして。</pre><button class="btn" id="copyPrompt">依頼文をコピー</button></details></div>
+<div class="panel"><h2>バックアップ</h2><p class="muted">問題と学習記録はこの端末内に保存されます。端末変更やデータ消去に備えて保存してください。</p><div class="pair"><button class="btn" id="exportBtn">保存する</button><button class="btn" id="restoreBtn">復元する</button></div><input id="restoreFile" type="file" accept=".json,application/json" hidden><p class="notice" id="backupMessage" role="status" hidden></p></div>
+</section>
+<section id="manage" hidden><div class="panel"><div class="sectionHead"><h2>問題一覧</h2><p class="muted" id="listCount"></p></div><label for="filterSubject">科目</label><select id="filterSubject"></select><label for="search">問題・答え・分野を検索</label><input id="search" type="search" placeholder="キーワード"><div id="questionList"></div></div></section>
+</main>
+<nav aria-label="メニュー">
+<button data-page="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3z"/></svg>ホーム</button>
+<button data-page="quiz"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></svg>学習</button>
+<button data-page="import"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>取り込み</button>
+<button data-page="manage"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg>問題一覧</button>
+</nav>
+<script>
+'use strict';
+const SUBJECTS=['社会・環境と健康','人体の構造と機能及び疾病の成り立ち','食べ物と健康','基礎栄養学','応用栄養学','栄養教育論','臨床栄養学','公衆栄養学','給食経営管理論','応用力試験','その他'];
+const KEY='kanriEiyoshi_v1', $=id=>document.getElementById(id);
+const SEED=[
+["糖質の基本", "グルコースの別名は？", "ブドウ糖"],
+["糖質の基本", "血液中のグルコース濃度を何という？", "血糖値"],
+["糖質の基本", "食事から摂取する代表的な多糖類は？", "デンプン"],
+["糖質の基本", "デンプンを構成する2種類の多糖は？", "アミロースとアミロペクチン"],
+["糖質の基本", "アミロースの構造的特徴は？", "グルコースが直鎖状につながる。"],
+["糖質の基本", "アミロースのグルコシド結合は？", "α-1,4グリコシド結合"],
+["糖質の基本", "アミロペクチンの構造的特徴は？", "グルコースが枝分かれしてつながる。"],
+["糖質の基本", "アミロペクチンのグルコシド結合は？", "α-1,4結合とα-1,6結合"],
+["糖質の基本", "アミロペクチンの枝分かれに関与する結合は？", "α-1,6グリコシド結合"],
+["糖質の基本", "一般的なうるち米のデンプンは何が約80％を占める？", "アミロペクチン（品種により異なる）"],
+["糖質の基本", "グリコーゲンが多く蓄えられる臓器・組織は？", "肝臓と骨格筋"],
+["糖質の基本", "グリコーゲンの構造は何に似ている？", "アミロペクチン（グリコーゲンのほうが分岐が多い）"],
+["糖質の基本", "グリコーゲンのグルコシド結合は？", "α-1,4結合とα-1,6結合"],
+["糖質の基本", "セルロースのグルコシド結合は？", "β-1,4グリコシド結合"],
+["糖質の基本", "セルロースをヒト自身の消化酵素が分解できないのはなぜ？", "β-1,4結合を加水分解するセルラーゼを持たないため。"],
+["糖質の基本", "セルロースは栄養学上何に分類される？", "食物繊維"],
+["ATP・エネルギー代謝", "ATPとは何の略称？", "アデノシン三リン酸"],
+["ATP・エネルギー代謝", "ATPを構成するリン酸基の数は？", "3個"],
+["ATP・エネルギー代謝", "ADPを構成するリン酸基の数は？", "2個"],
+["ATP・エネルギー代謝", "AMPを構成するリン酸基の数は？", "1個"],
+["ATP・エネルギー代謝", "ATPのリン酸基同士の結合を何という？", "高エネルギーリン酸結合"],
+["ATP・エネルギー代謝", "酸素が十分に供給されるとき、グルコースからATPを産生する主な流れは？", "解糖系→ピルビン酸の酸化的脱炭酸→TCA回路→電子伝達系・酸化的リン酸化"],
+["ATP・エネルギー代謝", "解糖系が行われる場所は？", "細胞質基質"],
+["ATP・エネルギー代謝", "解糖系は酸素を直接必要とする？", "必要としない。"],
+["ATP・エネルギー代謝", "解糖系ではグルコース1分子から何が何分子できる？", "ピルビン酸2分子"],
+["ATP・エネルギー代謝", "解糖系の正味ATP産生数はグルコース1分子当たりいくつ？", "2分子"],
+["ATP・エネルギー代謝", "ピルビン酸の酸化的脱炭酸で生じるアセチル基を持つ物質は？", "アセチルCoA"],
+["ATP・エネルギー代謝", "アセチルCoAがオキサロ酢酸と縮合して入る代謝経路は？", "TCA回路（クエン酸回路）"],
+["ATP・エネルギー代謝", "TCA回路が主に行われる場所は？", "ミトコンドリアのマトリックス"],
+["ATP・エネルギー代謝", "TCA回路で放出される気体は？", "二酸化炭素"],
+["ATP・エネルギー代謝", "電子伝達系が行われる場所は？", "ミトコンドリア内膜"],
+["ATP・エネルギー代謝", "電子伝達系に電子を供給する代表的な還元型補酵素は？", "NADH、FADH₂"],
+["ATP・エネルギー代謝", "電子伝達系の最終電子受容体は？", "酸素"],
+["ATP・エネルギー代謝", "電子伝達系の末端で酸素が還元されると何ができる？", "水"],
+["ATP・エネルギー代謝", "糖質のエネルギー代謝に関わるビタミンB群の代表例は？", "ビタミンB₁、B₂、ナイアシン"],
+["グリコーゲン代謝", "肝臓のグリコーゲンの主な役割は？", "血糖値の維持"],
+["グリコーゲン代謝", "骨格筋のグリコーゲンの主な役割は？", "筋肉自身のエネルギー源"],
+["グリコーゲン代謝", "グリコーゲンを分解することを何という？", "グリコーゲン分解"],
+["グリコーゲン代謝", "グリコーゲンホスホリラーゼによる分解で生じる主なリン酸化糖は？", "グルコース1-リン酸"],
+["グリコーゲン代謝", "グリコーゲンを形成する代謝を何という？", "グリコーゲン合成"],
+["グリコーゲン代謝", "グリコーゲン合成の直接の材料となる活性化糖は？", "UDP-グルコース"],
+["グリコーゲン代謝", "肝臓のグリコーゲン分解は血糖値の維持に関与する？", "関与する。"],
+["グリコーゲン代謝", "骨格筋のグリコーゲンが血糖維持に直接関与しないのはなぜ？", "グルコース6-ホスファターゼを欠き、遊離グルコースを血中へ放出できないため。"],
+["糖新生・ペントースリン酸回路", "グリコーゲンからグルコースを作るのは糖新生？", "いいえ。グリコーゲン分解。"],
+["糖新生・ペントースリン酸回路", "糖新生とは何を作る代謝経路？", "糖質以外の物質からグルコースを合成する経路。"],
+["糖新生・ペントースリン酸回路", "糖新生の主な材料は？", "乳酸、糖原性アミノ酸、グリセロール"],
+["糖新生・ペントースリン酸回路", "糖新生が主に行われる臓器は？", "肝臓（腎臓でも行われる）。"],
+["糖新生・ペントースリン酸回路", "糖新生の材料になるアミノ酸を何という？", "糖原性アミノ酸"],
+["糖新生・ペントースリン酸回路", "筋肉などで生じた乳酸が肝臓でグルコースに戻る回路は？", "コリ回路"],
+["糖新生・ペントースリン酸回路", "ペントースリン酸回路で産生される還元型補酵素は？", "NADPH"],
+["糖新生・ペントースリン酸回路", "ペントースリン酸回路で産生される核酸の材料となる糖リン酸は？", "リボース5-リン酸"]
+];
+function uid(){return globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)}
+function dayKey(d=new Date()){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function initial(){return {version:2,questions:SEED.map(([topic,question,answer],i)=>({id:'seed-'+(i+1),subject:'人体の構造と機能及び疾病の成り立ち',topic,question,answer,explanation:'',attempts:0,correct:0,last:null})),daily:{}}}
+function normalize(raw){if(!raw||!Array.isArray(raw.questions))throw Error('問題データが見つかりません。');const used=new Set();let questions=raw.questions.map(x=>{if(!x||typeof x.question!=='string'||typeof x.answer!=='string'||!x.question.trim()||!x.answer.trim())throw Error('問題または答えが無効です。');let id=typeof x.id==='string'&&x.id&&!used.has(x.id)?x.id:uid();used.add(id);let attempts=Number.isSafeInteger(x.attempts)&&x.attempts>=0?x.attempts:0;let correct=Number.isSafeInteger(x.correct)&&x.correct>=0?Math.min(x.correct,attempts):0;return {id,subject:SUBJECTS.includes(x.subject)?x.subject:'その他',topic:typeof x.topic==='string'?x.topic:'',question:x.question,answer:x.answer,explanation:typeof x.explanation==='string'?x.explanation:'',attempts,correct,last:attempts?(typeof x.last==='boolean'?x.last:correct===attempts):null}});let daily={};for(const [k,v] of Object.entries(raw.daily||{})){if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&v&&Number.isSafeInteger(v.attempts)&&v.attempts>=0&&Number.isSafeInteger(v.correct)&&v.correct>=0&&v.correct<=v.attempts)daily[k]={attempts:v.attempts,correct:v.correct}}return {version:2,questions,daily}}
+function storageWarn(msg){$('storageError').textContent=msg;$('storageError').hidden=false}
+let db;try{let raw=localStorage.getItem(KEY);db=raw?normalize(JSON.parse(raw)):initial();if(!raw)localStorage.setItem(KEY,JSON.stringify(db))}catch(e){db=initial();storageWarn('端末の保存データを読み込めませんでした。バックアップがあれば復元してください。')}
+function save(next=db){try{localStorage.setItem(KEY,JSON.stringify(next));db=next;$('storageError').hidden=true;return true}catch(e){storageWarn('保存できませんでした。端末の空き容量やSafariの設定を確認してください。');return false}}
+function el(tag,txt,cls){let x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;if(cls)x.className=cls;return x}
+function options(node,labels,all){let old=node.value;node.replaceChildren();if(all)node.append(new Option(all,'all'));for(let s of labels)node.append(new Option(s,s));if([...node.options].some(x=>x.value===old))node.value=old}
+options($('subjectChoice'),SUBJECTS,'すべての科目');options($('filterSubject'),SUBJECTS,'すべての科目');options($('importSubject'),SUBJECTS);$('importSubject').value='人体の構造と機能及び疾病の成り立ち';
+function topicOptions(){let sub=$('subjectChoice').value;let items=db.questions.filter(q=>sub==='all'||q.subject===sub);options($('topicChoice'),[...new Set(items.map(q=>q.topic).filter(Boolean))].sort(),'すべての分野')}
+function candidates(){let sub=$('subjectChoice').value,topic=$('topicChoice').value,mode=$('mode').value;return db.questions.filter(q=>(sub==='all'||q.subject===sub)&&(topic==='all'||q.topic===topic)&&(mode==='all'||(mode==='wrong'&&q.last===false)||(mode==='new'&&q.attempts===0)))}
+function updateAvailable(){$('available').textContent=candidates().length+' 問';$('start').disabled=candidates().length===0}
+function sum(qs){return qs.reduce((s,q)=>({attempts:s.attempts+q.attempts,correct:s.correct+q.correct}),{attempts:0,correct:0})}
+function rate(s){return s.attempts?Math.round(s.correct/s.attempts*100)+'%':'—'}
+function renderHome(){const qs=db.questions;$('total').textContent=qs.length;$('learned').textContent=qs.filter(q=>q.attempts).length;$('accuracy').textContent=rate(sum(qs));$('today').textContent=db.daily[dayKey()]?.attempts||0;topicOptions();updateAvailable();$('subjectStats').replaceChildren();for(let s of SUBJECTS.filter(x=>x!=='その他'||qs.some(q=>q.subject===x))){let a=qs.filter(q=>q.subject===s),n=sum(a),wrap=el('div',undefined,'subject'),r=el('div',undefined,'between');r.append(el('span',s,'name'),el('b',rate(n),'num'));wrap.append(r,el('small',a.length+'問登録 · '+n.attempts+'回答 · '+a.filter(q=>q.last===false).length+'問苦手'));if(n.attempts){let bar=el('div',undefined,'chartbar'),i=el('i');i.style.width=rate(n);bar.append(i);wrap.append(bar)}$('subjectStats').append(wrap)}$('dailyStats').replaceChildren();for(let i=0;i<7;i++){let d=new Date();d.setDate(d.getDate()-i);let n=db.daily[dayKey(d)]||{attempts:0,correct:0},row=el('div',undefined,'between subject');row.append(el('span',i===0?'今日':(d.getMonth()+1)+'/'+d.getDate()),el('small',n.attempts+'回 · '+rate(n)));$('dailyStats').append(row)}}
+let page='home',session=null;
+function go(n){if(n==='quiz'&&!session){go('home');return}page=n;for(let id of ['home','quiz','import','manage'])$(id).hidden=id!==n;for(let b of document.querySelectorAll('nav button')){if(b.dataset.page===n)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}if(n==='home')renderHome();if(n==='manage')renderList();window.scrollTo(0,0)}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+$('subjectChoice').onchange=()=>{topicOptions();updateAvailable()};$('topicChoice').onchange=updateAvailable;$('mode').onchange=updateAvailable;
+function begin(ids){if(!ids.length)return;session={ids:[...ids],i:0,correct:0,wrong:[],revealed:false};go('quiz');renderQuestion()}
+$('start').onclick=()=>{let ids=candidates().map(q=>q.id);if($('order').value==='random')for(let i=ids.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}begin(ids)};
+function current(){return session&&db.questions.find(q=>q.id===session.ids[session.i])}
+function renderQuestion(){while(session.i<session.ids.length&&!current())session.i++;if(session.i>=session.ids.length){finish();return}let q=current();session.revealed=false;$('quizCard').hidden=false;$('quizSummary').hidden=true;$('qSubject').textContent=q.subject;$('qTopic').textContent=q.topic;$('qCount').textContent=(session.i+1)+' / '+session.ids.length;$('progress').style.width=(session.i/session.ids.length*100)+'%';$('question').textContent=q.question;$('answerText').textContent=q.answer;$('explanation').textContent=q.explanation? '\n'+q.explanation:'';$('reveal').hidden=false;$('answerArea').hidden=true}
+$('reveal').onclick=()=>{if(!current())return;session.revealed=true;$('reveal').hidden=true;$('answerArea').hidden=false};
+function grade(ok){if(!session?.revealed||!current())return;let q=current(),next={...db,questions:db.questions.map(x=>x.id===q.id?{...x,attempts:x.attempts+1,correct:x.correct+Number(ok),last:ok}:x),daily:{...db.daily}};let key=dayKey(),n=next.daily[key]||{attempts:0,correct:0};next.daily[key]={attempts:n.attempts+1,correct:n.correct+Number(ok)};if(!save(next))return;session.revealed=false;if(ok)session.correct++;else session.wrong.push(q.id);session.i++;renderQuestion()}
+$('good').onclick=()=>grade(true);$('bad').onclick=()=>grade(false);$('quit').onclick=()=>finish();
+function finish(){$('quizCard').hidden=true;$('quizSummary').hidden=false;session.revealed=false;let n=session.correct+session.wrong.length;$('result').textContent=n+'問回答 · ○ '+session.correct+'問 · × '+session.wrong.length+'問 · 正答率 '+(n?Math.round(session.correct/n*100)+'%':'—');$('retry').disabled=!session.wrong.length}
+$('retry').onclick=()=>begin(session.wrong.filter(id=>db.questions.some(q=>q.id===id)));
+function notice(id,msg,error=false){let n=$(id);n.textContent=msg;n.classList.toggle('error',error);n.hidden=false}
+function parseImport(raw){raw=raw.trim().replace(/^\uFEFF/,'').replace(/^```(?:json|txt|text)?\s*\n/i,'').replace(/\n```\s*$/,'').trim();if(!raw)throw Error('問題を貼り付けてください。');if(/^[\[{]/.test(raw)){let v=JSON.parse(raw);let arr=Array.isArray(v)?v:v.questions;if(!Array.isArray(arr)||!arr.length)throw Error('問題のJSON配列を指定してください。');return arr}let out=[],q=null,field=null;for(let line of raw.split(/\r?\n/)){let m=line.match(/^\s*(?:Q|問題)\s*[:：]\s*(.*)$/i),a=line.match(/^\s*(?:A|答え)\s*[:：]\s*(.*)$/i),e=line.match(/^\s*解説\s*[:：]\s*(.*)$/);if(m){if(q)out.push(q);q={question:m[1],answer:'',explanation:''};field='question'}else if(a&&q){q.answer=a[1];field='answer'}else if(e&&q){q.explanation=e[1];field='explanation'}else if(q&&field&&line.trim())q[field]+='\n'+line}if(q)out.push(q);if(!out.length)throw Error('Q: と A: またはJSON配列の形式で入力してください。');return out}
+function keyOf(q){return [q.subject,q.topic,q.question,q.answer].map(x=>x.trim().replace(/\s+/g,' ')).join('\u0000')}
+function importNow(raw){try{let arr=parseImport(raw),added=[],seen=new Set(db.questions.map(keyOf)),skipped=0,invalid=0;for(let x of arr){if(!x||typeof x!=='object'){invalid++;continue}let question=x.question??x.front??x.q,answer=x.answer??x.back??x.a;if(typeof question!=='string'||typeof answer!=='string'||!question.trim()||!answer.trim()){invalid++;continue}let q={id:uid(),subject:SUBJECTS.includes(x.subject)?x.subject:$('importSubject').value,topic:(typeof x.topic==='string'?x.topic:$('importTopic').value).trim(),question:question.trim(),answer:answer.trim(),explanation:typeof x.explanation==='string'?x.explanation.trim():'',attempts:0,correct:0,last:null};let k=keyOf(q);if(seen.has(k)){skipped++;continue}seen.add(k);added.push(q)}if(added.length&&!save({...db,questions:[...db.questions,...added]}))return;notice('importMessage',added.length+'問を登録しました。重複 '+skipped+'問、形式不備 '+invalid+'問。',!added.length&&!skipped);if(added.length)$('importText').value=''}catch(e){notice('importMessage','登録できません：'+e.message,true)}}
+$('importBtn').onclick=()=>importNow($('importText').value);$('pickImport').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{let f=e.target.files[0];if(f)try{$('importText').value=await f.text();notice('importMessage','読み込みました。科目を確認して「問題を登録」を押してください。')}catch(e){notice('importMessage','ファイルを読み込めませんでした。',true)}e.target.value=''};
+$('copyPrompt').onclick=async()=>{try{await navigator.clipboard.writeText($('promptText').textContent);notice('importMessage','依頼文をコピーしました。')}catch(e){notice('importMessage','依頼文を長押ししてコピーしてください。',true)}};
+function renderList(){let sub=$('filterSubject').value,term=$('search').value.trim().toLowerCase(),arr=db.questions.filter(q=>(sub==='all'||q.subject===sub)&&[q.question,q.answer,q.topic].some(s=>s.toLowerCase().includes(term)));$('listCount').textContent=arr.length+'問';$('questionList').replaceChildren();for(let q of arr){let item=el('article',undefined,'item'),r=el('div',undefined,'between');r.append(el('span',q.topic||q.subject,'tag'),el('small',q.last===null?'未学習':q.last?'○':'×'));let del=el('button','削除','mini danger');del.onclick=()=>{if(confirm('この問題と回答記録を削除しますか？')){if(save({...db,questions:db.questions.filter(x=>x.id!==q.id)})){session=null;renderList()}}};item.append(r,el('p',q.question,'name'),el('p',q.answer,'muted'),el('p',q.subject+' · '+q.attempts+'回答 / '+q.correct+'正解','muted'),del);$('questionList').append(item)}if(!arr.length)$('questionList').append(el('p','該当する問題がありません。','muted'))}
+$('filterSubject').onchange=renderList;$('search').oninput=renderList;
+$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=el('a');a.href=u;a.download='kanri-eiyoshi-backup-'+dayKey()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);notice('backupMessage','バックアップファイルの保存先を確認してください。')};
+$('restoreBtn').onclick=()=>$('restoreFile').click();$('restoreFile').onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;try{let next=normalize(JSON.parse(await f.text()));if(confirm('現在の問題と記録を、バックアップ（'+next.questions.length+'問）で置き換えますか？')){if(save(next)){session=null;notice('backupMessage','復元しました。')}}}catch(e){notice('backupMessage','復元できません：'+e.message,true)}};
+renderHome();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
